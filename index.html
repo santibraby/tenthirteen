@@ -9,8 +9,8 @@
     <title>10:13</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Karla:wght@700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/globe.gl@2.27.0/dist/globe.gl.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
     <style>
         * {
             margin: 0;
@@ -30,127 +30,8 @@
         }
 
         /* Login Screen */
-        .login-screen {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-        }
-
-        .logo {
-            font-size: 48px;
-            font-weight: 700;
-            text-transform: lowercase;
-            margin-bottom: 10px;
-            background: linear-gradient(45deg, #00FFFF, #FF00FF, #FFFF00);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .version {
-            font-size: 14px;
-            color: #666;
-            margin-bottom: 40px;
-            text-transform: lowercase;
-        }
-
-        .btn {
-            background-color: #FFFFFF;
-            color: #0D0D0D;
-            border: none;
-            padding: 16px 32px;
-            font-size: 18px;
-            font-weight: 700;
-            font-family: 'Karla', sans-serif;
-            text-transform: lowercase;
-            cursor: pointer;
-            border-radius: 8px;
-            width: 100%;
-            max-width: 300px;
-            transition: opacity 0.3s;
-        }
-
-        .btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
 
         /* Chart Screen */
-        .chart-screen {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-        }
-
-        .chart-screen.active {
-            display: block;
-        }
-
-        .chart-wrapper {
-            width: 100%;
-            height: 100%;
-            padding: 20px;
-            position: relative;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding: 0 20px;
-        }
-
-        .title {
-            font-size: 32px;
-            font-weight: 700;
-            text-transform: lowercase;
-            cursor: pointer;
-            background: linear-gradient(45deg, #00FFFF, #FF00FF, #FFFF00);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .toggle {
-            display: flex;
-            align-items: center;
-            background-color: #1A1A1A;
-            border-radius: 20px;
-            padding: 4px;
-        }
-
-        .toggle-btn {
-            background-color: transparent;
-            color: #FFFFFF;
-            border: none;
-            padding: 8px 16px;
-            font-size: 14px;
-            font-weight: 700;
-            font-family: 'Karla', sans-serif;
-            text-transform: lowercase;
-            cursor: pointer;
-            border-radius: 16px;
-            transition: all 0.3s;
-        }
-
-        .toggle-btn.active {
-            background-color: #FFFFFF;
-            color: #0D0D0D;
-        }
-
-        .chart-container {
-            flex: 1;
-            position: relative;
-            padding: 0 20px 90px 20px;
-            min-height: 0;
-            height: calc(100% - 80px);
-        }
 
         #myChart {
             width: 100%;
@@ -194,7 +75,7 @@
         .legend-gradient {
             width: 120px;
             height: 8px;
-            background: linear-gradient(90deg, #00FFFF, #FF00FF, #FFFF00);
+            background: linear-gradient(90deg, #00D4FF, #D4FF00, #FF00D4);
             border-radius: 4px;
             margin-bottom: 4px;
         }
@@ -206,109 +87,16 @@
             opacity: 0.7;
         }
 
-        .view-toggle-header {
-            display: flex;
-            align-items: center;
-            background-color: #1A1A1A;
-            border-radius: 20px;
-            padding: 4px;
-            gap: 4px;
-        }
-
-        .view-toggle-bottom {
-            position: absolute;
-            bottom: 15px;
-            left: 20px;
-            display: flex;
-            align-items: center;
-            background-color: #1A1A1A;
-            border-radius: 20px;
-            padding: 4px;
-            gap: 4px;
-        }
-
-        .date-range {
-            position: absolute;
-            bottom: 60px;
-            left: 0;
-            right: 0;
-            display: flex;
-            justify-content: space-between;
-            padding: 0 20px;
-            font-size: 12px;
-            color: #666;
-        }
-
-        .view-btn {
-            background-color: transparent;
-            color: #FFFFFF;
-            border: none;
-            padding: 8px 16px;
-            font-size: 14px;
-            font-weight: 700;
-            font-family: 'Karla', sans-serif;
-            text-transform: lowercase;
-            cursor: pointer;
-            border-radius: 16px;
-            transition: all 0.3s;
-        }
-
-        .view-btn.active {
-            background-color: #FFFFFF;
-            color: #0D0D0D;
-        }
-
         /* Quiz Screen */
-        .quiz-screen {
-            display: none;
-            position: relative;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-        }
-
-        .quiz-screen.active {
-            display: block;
-        }
 
         .progress-bar {
             position: absolute;
             bottom: 0;
             left: 0;
             height: 6px;
-            background: linear-gradient(90deg, #00FFFF, #FF00FF, #FFFF00);
+            background: linear-gradient(90deg, #00D4FF, #D4FF00, #FF00D4);
             transition: width 0.3s ease;
-            box-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
-        }
-
-        .card-container {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px;
-        }
-
-        .card {
-            width: 100%;
-            max-width: 400px;
-            height: 60%;
-            border-radius: 16px;
-            padding: 32px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            cursor: grab;
-            user-select: none;
-            transition: all 0.3s ease;
-            border: 2px solid;
-            background-color: #0D0D0D;
-        }
-
-        .card.dragging {
-            cursor: grabbing;
-            transition: none;
+            box-shadow: 0 0 10px rgba(255, 0, 212, 0.5);
         }
 
         .section-label {
@@ -323,54 +111,6 @@
         .icon {
             width: 20px;
             height: 20px;
-        }
-
-        .question-text {
-            font-size: 48px;
-            font-weight: 700;
-            text-transform: lowercase;
-            line-height: 1.2;
-            text-align: center;
-            word-break: break-word;
-        }
-
-        .rating-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-            flex: 1;
-            justify-content: center;
-        }
-
-        .rating-circle {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            border: 3px solid;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            font-weight: 700;
-            transition: all 0.2s;
-            background-color: transparent;
-        }
-
-        .slider-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 24px;
-            flex: 1;
-            justify-content: center;
-        }
-
-        .slider-value {
-            font-size: 72px;
-            font-weight: 700;
-            margin-bottom: 16px;
         }
 
         .slider-wrapper {
@@ -412,83 +152,6 @@
             color: #666;
         }
 
-        .slider-submit {
-            background-color: transparent;
-            border: 2px solid;
-            padding: 12px 32px;
-            border-radius: 8px;
-            font-family: 'Karla', sans-serif;
-            font-size: 18px;
-            font-weight: 700;
-            cursor: pointer;
-            text-transform: lowercase;
-            transition: all 0.2s;
-        }
-
-        .slider-submit:active {
-            transform: scale(0.95);
-        }
-
-        .text-input-container {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            flex: 1;
-            justify-content: center;
-        }
-
-        .text-input {
-            width: 100%;
-            min-height: 150px;
-            background-color: transparent;
-            border: 2px solid #FFFFFF;
-            border-radius: 8px;
-            padding: 16px;
-            color: #FFFFFF;
-            font-family: 'Karla', sans-serif;
-            font-size: 16px;
-            font-weight: 700;
-            resize: none;
-            outline: none;
-        }
-
-        .text-input::placeholder {
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        .input-controls {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-        }
-
-        .mic-btn, .submit-btn {
-            background-color: transparent;
-            border: 2px solid #FFFFFF;
-            color: #FFFFFF;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-family: 'Karla', sans-serif;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.2s;
-        }
-
-        .mic-btn:active, .submit-btn:active {
-            background-color: #FFFFFF;
-            color: #0D0D0D;
-        }
-
-        .mic-btn.recording {
-            background-color: #FF0000;
-            border-color: #FF0000;
-            color: #FFFFFF;
-        }
-
         /* Data Popup — right-side panel matching the options panel design */
         .data-popup {
             position: fixed;
@@ -507,17 +170,6 @@
         }
         .data-popup.active {
             display: flex;
-        }
-        .data-popup::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 8px;
-            transform: translateY(-50%);
-            width: 4px;
-            height: 36px;
-            background: #3A3A3A;
-            border-radius: 2px;
         }
         #popupContent {
             display: flex;
@@ -631,24 +283,6 @@
         }
 
         /* Options button + panel */
-        .options-btn {
-            position: absolute;
-            bottom: 15px;
-            right: 20px;
-            background-color: #1A1A1A;
-            color: #FFFFFF;
-            border: none;
-            padding: 8px 16px;
-            font-size: 14px;
-            font-weight: 700;
-            font-family: 'Karla', sans-serif;
-            text-transform: lowercase;
-            cursor: pointer;
-            border-radius: 20px;
-        }
-        .options-btn:hover {
-            background-color: #2A2A2A;
-        }
         .options-panel {
             position: fixed;
             top: 0;
@@ -666,18 +300,6 @@
         }
         .options-panel.active {
             display: flex;
-        }
-        .options-panel::before {
-            /* slim vertical grabber on the left edge */
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 8px;
-            transform: translateY(-50%);
-            width: 4px;
-            height: 36px;
-            background: #3A3A3A;
-            border-radius: 2px;
         }
         .options-header {
             display: flex;
@@ -791,36 +413,6 @@
         }
 
         /* PAT input */
-        .pat-input {
-            background: #1A1A1A;
-            color: #FFFFFF;
-            border: 1px solid #333;
-            border-radius: 8px;
-            padding: 14px 16px;
-            font-family: 'Karla', sans-serif;
-            font-size: 14px;
-            width: 100%;
-            max-width: 300px;
-            margin-bottom: 12px;
-            letter-spacing: 0.5px;
-        }
-        .pat-input:focus {
-            outline: none;
-            border-color: #666;
-        }
-        .pat-hint {
-            font-size: 11px;
-            color: #666;
-            max-width: 300px;
-            text-align: center;
-            line-height: 1.5;
-            margin-top: 14px;
-            padding: 0 16px;
-        }
-        .pat-hint a {
-            color: #888;
-            text-decoration: underline;
-        }
         .pat-status {
             font-size: 12px;
             color: #888;
@@ -846,55 +438,262 @@
             color: #666;
         }
     </style>
+
+    <style id="frc-style">  /* FRC tool style - see frc-tool-style/SKILL.md */
+        :root {
+            --bg: #0D0D0D; --panel: #161616; --line: #2a2a2a;
+            --ink: #F0F0F0; --dim: rgba(240,240,240,0.5); --faint: rgba(240,240,240,0.35); --ph: rgba(240,240,240,0.28);
+            --mono: "JetBrains Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
+            --serif: Georgia, "Times New Roman", serif;
+            --radius: 3px;
+            --canvas-bg: rgba(13,13,13,0.6);
+            --canvas-shadow: 0 10px 44px rgba(0,0,0,0.55), 0 2px 10px rgba(0,0,0,0.4);
+            --grid: rgba(240,240,240,0.045);
+            --brand: linear-gradient(45deg, #00D4FF, #D4FF00, #FF00D4);
+        }
+        html, body {
+            background-color: var(--bg);
+            background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+                              linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--ink); font-family: var(--mono); font-size: 13px; line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        ::selection { background: rgba(240,240,240,0.25); }
+
+        /* stage: panel + rail side by side */
+        .stage { position: fixed; inset: 0; display: flex; flex-direction: row; gap: 6px;
+                 padding: 30px calc(6px + env(safe-area-inset-right,0px)) calc(30px + env(safe-area-inset-bottom,0px)) 14px; }
+        .chart-screen.stage, .quiz-screen.stage { display: none; }
+        .chart-screen.stage.active, .quiz-screen.stage.active { display: flex; }
+        .login-screen.stage { flex-direction: row; align-items: stretch; justify-content: flex-start; height: auto; padding-right: 14px; }
+        .login-screen.stage.hidden { display: none; }
+        .main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+
+        .app-top { display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px 14px;
+                   font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; }
+        .app-brand { font-weight: 500; color: var(--ink); }
+        .logo-mark { background: var(--brand); -webkit-background-clip: text; background-clip: text;
+                     -webkit-text-fill-color: transparent; font-size: 12px; letter-spacing: 0.14em; font-weight: 500; }
+        .ver { margin-left: 10px; color: var(--faint); font-weight: 400; letter-spacing: 0.16em; }
+        .crumb { margin-left: 10px; color: var(--dim); font-weight: 400; }
+        .app-meta { color: var(--dim); }
+
+        .fg-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; overflow: hidden;
+                    background: var(--canvas-bg); border: 1px solid var(--line); border-radius: 10px;
+                    box-shadow: var(--canvas-shadow); padding: 18px 16px 16px; }
+
+        /* icon rail */
+        .tabbar { flex-shrink: 0; width: 40px; display: flex; flex-direction: column; align-items: center;
+                  gap: 14px; padding: 120px 0 0; }
+        .tab { position: relative; width: 38px; height: 38px; background: none; border: none; padding: 0;
+               display: flex; align-items: center; justify-content: center; color: var(--faint);
+               cursor: pointer; transition: color 150ms ease; }
+        .tab:hover { color: var(--dim); }
+        .tab.active { color: var(--ink); }
+        .tab svg { width: 21px; height: 21px; display: block; }
+        .tab--foot { margin-top: auto; }
+        .tab-badge { display: none; position: absolute; top: -4px; right: -4px; min-width: 15px; height: 15px;
+                     padding: 0 4px; border-radius: 8px; font-size: 9px; line-height: 13px; text-align: center; }
+        .tab-badge.on { display: block; }
+        .tab-badge--quiet { background: var(--panel); color: var(--dim); border: 1px solid var(--line); }
+
+        /* type */
+        .eyebrow { margin: 0; font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: 0.24em;
+                   text-transform: uppercase; color: var(--dim); }
+        .headline { margin: 6px 0 0; font-family: var(--serif); font-style: italic; font-weight: 400;
+                    font-size: 28px; line-height: 1.1; color: var(--ink); }
+        .prose { margin: 0; font-family: var(--serif); font-style: italic; font-size: 14px; line-height: 1.6; color: var(--dim); }
+        .hint { font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); line-height: 1.8; }
+        .hint a { color: var(--dim); }
+
+        /* controls */
+        .frc-btn { padding: 13px 12px; background: transparent; border: 1px solid var(--line); border-radius: var(--radius);
+                   color: var(--ink); font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+                   cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+                   transition: background 150ms ease, color 150ms ease, border-color 150ms ease; }
+        .frc-btn:hover { background: var(--ink); border-color: var(--ink); color: #0a0a0a; }
+        .frc-btn svg { width: 14px; height: 14px; }
+        .frc-btn--primary { background: var(--ink); border-color: var(--ink); color: #0a0a0a; font-weight: 500; letter-spacing: 0.16em; }
+        .frc-btn--primary:hover { background: #FFFFFF; border-color: #FFFFFF; }
+        .frc-btn--wide { width: 100%; }
+        .frc-btn.recording { background: #FF0000; border-color: #FF0000; color: #FFFFFF; animation: pulse 1.4s ease infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+        .frc-btn--dashed { border-style: dashed; color: var(--dim); }
+        .frc-input { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+                     color: var(--ink); padding: 12px; outline: none; font-family: var(--mono); font-size: 12px; }
+        .frc-input::placeholder { color: var(--ph); font-style: italic; }
+        .frc-input:focus { border-color: var(--dim); }
+        .chips { display: flex; gap: 6px; }
+        .chip { background: transparent; border: 1px solid var(--line); border-radius: var(--radius); color: var(--dim);
+                font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+                padding: 6px 9px; cursor: pointer; transition: all 150ms ease; }
+        .chip.active { background: var(--ink); border-color: var(--ink); color: #0a0a0a; }
+
+        /* login */
+        .login-col { margin: auto; width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 14px; text-align: center; }
+        .login-logo { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 64px; line-height: 1;
+                      background: var(--brand); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+                      margin: 4px 0 2px; }
+        .pat-status { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; min-height: 14px; }
+        .reset-link { display: none !important; }
+
+        /* home */
+        .sec-head-row { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+        .app-top:has(.logo-mark--big) { align-items: center; }
+        .logo-mark--big { font-size: 30px; letter-spacing: 0.04em; line-height: 1; cursor: pointer; }
+        .chart-container { flex: 1; min-height: 0; height: auto; padding: 0; margin: 12px 0 4px; position: relative; }
+        .frc-dates { display: flex; justify-content: space-between; font-size: 9px; letter-spacing: 0.16em;
+                     color: var(--dim); padding: 2px 2px 0; }
+        .globe-legend { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+                        font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+                        left: 10px; bottom: 10px; padding: 10px 12px; }
+        .legend-title { font-weight: 500; }
+        .legend-gradient { border-radius: 1px; height: 4px; }
+
+        /* side panels (options + entry detail) */
+        .options-panel, .data-popup { width: min(86vw, 420px); background: var(--panel); border: 1px solid var(--line);
+                                      border-right: none; border-radius: 8px 0 0 8px; box-shadow: 0 12px 44px rgba(0,0,0,0.6); }
+        /* options panel: as wide as its longest question, no wider */
+        .options-panel { width: max-content; max-width: 86vw; }
+        .options-panel .prose { width: 0; min-width: 100%; }      /* wraps to the rows' width instead of widening the panel */
+        .options-panel .option-text { white-space: nowrap; }
+        .options-panel .option-dot { width: 8px; height: 8px; box-shadow: none; }
+        .options-header { justify-content: flex-end; padding-bottom: 0; }
+        .toggle-switch input:checked + .toggle-slider { background-color: #A6A6A6; }
+        .options-panel::before, .data-popup::before { display: none; }
+        .options-header, .popup-header { padding: 18px 18px 10px; }
+        .options-title, .popup-title { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: 0.24em;
+                                       text-transform: uppercase; color: var(--dim); }
+        .options-close, .popup-close { font-family: var(--mono); font-size: 20px; color: var(--faint); }
+        .options-body, .popup-body { padding: 0 18px 28px; scrollbar-width: none; }
+        .options-body::-webkit-scrollbar, .popup-body::-webkit-scrollbar { display: none; }
+        .panel-head { margin: 0 0 22px; }
+        .options-section, .popup-section { margin-bottom: 20px; }
+        .options-section-name, .popup-section-name { font-family: var(--mono); font-size: 9px; font-weight: 500;
+                                                     letter-spacing: 0.24em; color: var(--dim); margin: 0 2px 8px; }
+        .options-section-card, .popup-section-card { border: 1px solid var(--line); background: var(--line);
+                                                     border-radius: var(--radius); overflow: hidden; }
+        .option-row, .popup-row { background: var(--bg); border-bottom: none !important; padding: 11px 12px; gap: 12px; }
+        .option-row + .option-row, .popup-row + .popup-row { margin-top: 1px; }
+        .option-row:hover { background: var(--panel); }
+        .option-text, .popup-text { font-family: var(--serif); font-style: italic; text-transform: none;
+                                    font-size: 15px; color: var(--ink); }
+        .popup-dot { width: 7px; height: 7px; }
+        .popup-value { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+                       font-weight: 500; color: var(--ink); }
+        .popup-value.no, .popup-value.missing { color: var(--faint); font-weight: 400; }
+        .popup-rating-display { font-family: var(--mono); font-size: 34px; font-weight: 500; color: var(--ink) !important;
+                                font-variant-numeric: tabular-nums; padding: 14px 0; background: var(--bg); }
+        .popup-response-text { font-family: var(--serif); font-style: italic; font-size: 15px; line-height: 1.7;
+                               color: var(--ink); background: var(--bg); }
+        .popup-loc { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--dim); }
+
+        /* quiz */
+        /* the card keeps the original size: centered, max 400px wide, 60% of the screen tall */
+        /* same 80px of side padding as the original, shifted left so the card clears the rail */
+        .quiz-wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+                     padding: 40px 54px 40px 26px; pointer-events: none; }
+        /* one slot (38px icon + 14px gap) lower than the home rail, so the check sits where the X was */
+        .quiz-rail { margin-left: auto; position: relative; z-index: 2; padding-top: 172px; }
+        .quiz-rail .tab { color: var(--dim); }
+        .quiz-rail .tab:hover { color: var(--ink); }
+        .quiz-panel { flex: none; width: 100%; max-width: 400px; height: 60%; pointer-events: auto;
+                      padding: 22px 20px 24px; cursor: grab; user-select: none;
+                      transition: transform 0.3s ease, border-color 150ms ease; }
+        .quiz-panel.dragging { cursor: grabbing; transition: none; }
+        .quiz-panel .section-label { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: 0.24em;
+                                     text-transform: uppercase; flex-direction: column; align-items: flex-start; gap: 10px; }
+        .quiz-panel .icon { width: 42px; height: 42px; stroke-width: 1.5; }
+        /* label floats in the top corner so the question centers on the whole card, not the space under the label */
+        .quiz-panel { padding-bottom: 22px; }
+        .quiz-panel .section-label { position: absolute; top: 22px; left: 20px; pointer-events: none; }
+        .q-submit { margin-top: 28px; padding: 12px 30px; border-color: var(--faint); }
+        #cardContent { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+        .q-center { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+                    text-align: center; gap: 16px; padding: 0 4px; }
+        .q-text { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 40px; line-height: 1.1; }
+        .q-text--small { font-size: 26px; }
+        .q-hint { font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--faint); }
+        .q-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .q-value { font-family: var(--mono); font-size: 64px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+        .q-value small { font-size: 18px; color: var(--dim); margin-left: 4px; }
+        .slider-wrapper { width: 100%; max-width: 320px; }
+        .hour-slider { height: 8px; border-radius: 4px; }
+        .hour-slider::-webkit-slider-thumb { width: 24px; height: 24px; background: transparent; box-shadow: none; border: none; }
+        .hour-slider::-moz-range-thumb { background: transparent; border: none; }
+        .slider-labels { font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; color: var(--faint); margin-top: 10px; }
+        .q-textarea { width: 100%; min-height: 170px; resize: none; font-family: var(--serif); font-style: italic;
+                      font-size: 17px; line-height: 1.7; }
+        .q-textarea::placeholder { font-family: var(--serif); }
+        .q-rating { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; }
+        .q-rating .frc-btn { padding: 18px 0; font-size: 13px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+        .q-rating .frc-btn.on { background: var(--ink); border-color: var(--ink); color: #0a0a0a; }
+        .progress-bar { top: auto; bottom: 0; left: 0; height: 3px; box-shadow: none; }
+    </style>
 </head>
 <body>
     <!-- Login Screen -->
-    <div id="loginScreen" class="login-screen">
-        <div class="logo">10:13</div>
-        <div class="version">v2.0.0</div>
-        <input type="password" class="pat-input" id="patInput" placeholder="github access token" autocomplete="off" spellcheck="false">
-        <button class="btn" id="connectBtn" onclick="handleConnect()">connect</button>
-        <div class="pat-status" id="patStatus"></div>
-        <div class="pat-hint">
-            fine-grained PAT, scoped to <strong>tenthirteen-data</strong> only, with<br>contents: read/write. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">generate one</a>.
+    <div id="loginScreen" class="login-screen stage">
+        <div class="main">
+            <div class="app-top">
+                <div class="app-brand"><span class="logo-mark">10:13</span><span class="ver">V2.1.0</span></div>
+                <div class="app-meta js-today"></div>
+            </div>
+            <div class="fg-panel">
+                <div class="login-col">
+                    <p class="eyebrow">Private data</p>
+                    <h1 class="login-logo">10:13</h1>
+                    <p class="prose">Paste the GitHub token that can read and write your tenthirteen-data repo.</p>
+                    <input type="password" class="frc-input" id="patInput" placeholder="github access token" autocomplete="off" spellcheck="false">
+                    <button class="frc-btn frc-btn--primary frc-btn--wide" id="connectBtn" onclick="handleConnect()">connect</button>
+                    <div class="pat-status" id="patStatus"></div>
+                    <p class="hint">Fine-grained PAT &middot; contents read/write<br><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">generate one</a></p>
+                </div>
+            </div>
         </div>
     </div>
     <div class="reset-link" id="resetLink" onclick="resetConnection()" style="display: none;">reset connection</div>
 
     <!-- Chart Screen -->
-    <div id="chartScreen" class="chart-screen">
-        <div class="chart-wrapper">
-            <div class="header">
-                <div class="title" onclick="startQuiz()">10:13</div>
-                <div class="toggle">
-                    <button class="toggle-btn active" id="toggle1w" onclick="setTimeRange('1w')">1w</button>
-                    <button class="toggle-btn" id="toggle1m" onclick="setTimeRange('1m')">1m</button>
-                    <button class="toggle-btn" id="toggleAll" onclick="setTimeRange('all')">all</button>
+    <div id="chartScreen" class="chart-screen stage">
+        <div class="main">
+            <div class="app-top">
+                <div class="app-brand"><span class="logo-mark logo-mark--big" onclick="startQuiz()" title="Log today">10:13</span><span class="crumb">/ <span id="crumbView">PROGRESS</span></span></div>
+                <div class="app-meta js-today"></div>
+            </div>
+            <div class="fg-panel home-panel">
+            <div class="sec-head-row">
+                <div class="chips">
+                    <button class="chip active" id="toggle1w" onclick="setTimeRange('1w')">1w</button>
+                    <button class="chip" id="toggle1m" onclick="setTimeRange('1m')">1m</button>
+                    <button class="chip" id="toggleAll" onclick="setTimeRange('all')">all</button>
                 </div>
             </div>
             <div class="chart-container">
                 <canvas id="myChart"></canvas>
                 <div id="globeViz"></div>
                 <div class="globe-legend" id="globeLegend">
-                    <div class="legend-title">entries over time</div>
+                    <div class="legend-title">places in order</div>
                     <div class="legend-gradient"></div>
                     <div class="legend-labels">
-                        <span>oldest</span>
-                        <span>newest</span>
+                        <span>first</span>
+                        <span>latest</span>
                     </div>
                 </div>
-                <div class="view-toggle-bottom" id="viewToggle">
-                    <button class="view-btn active" id="viewPercent" onclick="setChartMode('percent')">%</button>
-                    <button class="view-btn" id="viewHours" onclick="setChartMode('hours')">hours</button>
-                    <button class="view-btn" id="viewLoc" onclick="setChartMode('loc')">loc</button>
-                </div>
-                <button class="options-btn" id="optionsBtn" onclick="toggleOptions()">options</button>
-                <div class="date-range" id="dateRange">
-                    <span id="dateStart"></span>
-                    <span id="dateEnd"></span>
-                </div>
+            </div>
+            <div class="frc-dates" id="dateRange">
+                <span id="dateStart"></span>
+                <span id="dateEnd"></span>
+            </div>
             </div>
         </div>
+        <nav class="tabbar">
+            <button class="tab active" id="viewPercent" onclick="setChartMode('percent')" title="Progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M4 15l4 -6l4 2l4 -5l4 4"/></svg></button>
+            <button class="tab" id="viewHours" onclick="setChartMode('hours')" title="Hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></svg></button>
+            <button class="tab" id="viewLoc" onclick="setChartMode('loc')" title="Places"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg></button>
+            <button class="tab tab--foot" id="optionsBtn" onclick="toggleOptions()" title="Marker lines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 6l8 0"/><path d="M16 6l4 0"/><path d="M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 12l2 0"/><path d="M10 12l10 0"/><path d="M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 18l11 0"/><path d="M19 18l1 0"/></svg><span class="tab-badge tab-badge--quiet" id="markerBadge"></span></button>
+        </nav>
     </div>
 
     <!-- Data Popup -->
@@ -905,22 +704,31 @@
     <!-- Marker Options Panel -->
     <div id="optionsPanel" class="options-panel">
         <div class="options-header">
-            <span class="options-title">marker lines</span>
+            <span class="options-title" id="optionsTitle">marker lines</span>
             <span class="options-close" onclick="toggleOptions()">×</span>
         </div>
         <div class="options-body" id="optionsBody"></div>
     </div>
 
     <!-- Quiz Screen -->
-    <div id="quizScreen" class="quiz-screen">
-        <div class="progress-bar" id="progressBar"></div>
-        <div class="card-container">
-            <div class="card" id="card">
-                <div class="section-label" id="sectionLabel"></div>
-                <div id="cardContent"></div>
-                <div></div>
+    <div id="quizScreen" class="quiz-screen stage">
+        <div class="main">
+            <div class="app-top">
+                <div class="app-brand"><span class="logo-mark">10:13</span><span class="crumb">/ <span id="quizCrumb">LOG</span></span></div>
+                <div class="app-meta" id="quizCount"></div>
             </div>
         </div>
+        <div class="quiz-wrap">
+            <div class="fg-panel quiz-panel" id="card">
+                <div class="section-label" id="sectionLabel"></div>
+                <div id="cardContent"></div>
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+        <nav class="tabbar quiz-rail" id="quizRail">
+            <button class="tab" onclick="answerYesNo('yes')" title="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg></button>
+            <button class="tab" onclick="answerYesNo('no')" title="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button>
+        </nav>
     </div>
 
     <script>
@@ -928,38 +736,42 @@
         // QUESTIONS CONFIGURATION
         // ============================================
         const QUESTIONS = [
-            // Morning (m1-m15, retired: m2, m8, m9, m10, m11, m13)
-            // Note: d9 lives in this section (moved from daily); ID kept for data continuity.
+            // Morning (m1-m16, retired: m2, m3, m8, m9, m10, m11, m13)
             { id: 'm12', section: 'morning', text: 'rise at 6:30?', color: 'M' },
             { id: 'm1',  section: 'morning', text: 'make bed?', color: 'M' },
-            { id: 'm3',  section: 'morning', text: 'colostrum AM?', color: 'C' },
-            { id: 'd9',  section: 'morning', text: 'walk / feed peppa?', color: 'Y' },
+            // m3 (colostrum AM) retired — combined into m5 smoothie / colostrum
             { id: 'm14', section: 'morning', text: 'coffee with Maria?', color: 'Y' },
             { id: 'm4',  section: 'morning', text: 'morning walk?', color: 'M' },
             { id: 'm15', section: 'morning', text: 'morning workout?', color: 'C' },
             { id: 'm7',  section: 'morning', text: 'shower / hair / face AM?', color: 'C' },
             // m8 (hair AM), m9 (shave), m10 (face/ear AM) retired — subsumed into m7
-            { id: 'm5',  section: 'morning', text: 'smoothie?', color: 'C' },
+            { id: 'm5',  section: 'morning', text: 'smoothie / colostrum?', color: 'C' },
+            { id: 'm16', section: 'morning', text: 'creatine?', color: 'C' },
             { id: 'm6',  section: 'morning', text: 'journal?', color: 'M' },
             // m13 (daily vitamin?) retired
 
-            // Evening (e1-e10, retired: e2, e4, e5, e6, e7)
+            // Evening (e1-e11, retired: e1, e2, e4, e5, e6, e7)
+            // Note: d9 lives in this section (originally daily); ID kept for data continuity.
             // e2 (evening workout) retired — moved to morning as m15
             // e4 (hair PM), e5 (face/ear PM) retired — subsumed into e3
+            { id: 'd9',  section: 'evening', text: 'walk / feed peppa?', color: 'Y' },
             { id: 'e3',  section: 'evening', text: 'shower / hair / face PM?', color: 'C' },
             { id: 'e9',  section: 'evening', text: 'recline at 10:30?', color: 'M' },
-            { id: 'e1',  section: 'evening', text: 'colostrum PM?', color: 'C' },
+            { id: 'e11', section: 'evening', text: 'chat with Maria?', color: 'Y' },
+            // e1 (colostrum PM) retired
             { id: 'e10', section: 'evening', text: 'drink bottle of water?', color: 'C' },
             { id: 'e8',  section: 'evening', text: 'read?', color: 'M' },
 
-            // Daily substances (d1-d5, retired: d1, d2, d4)
-            // d1 (nicotine free?), d2 (cannabis free?), d4 (caffeine?) retired
+            // Daily substances (d1-d5, retired: d2, d4)
+            // d1 restored — same question as before, so its history reconnects
+            // d2 (cannabis free?), d4 (caffeine?) retired
+            { id: 'd1',  section: 'daily', text: 'nicotine free?',  color: 'M', substanceType: 'harmful' },
             { id: 'd3',  section: 'daily', text: 'alcohol free?',   color: 'M', substanceType: 'harmful' },
             { id: 'd5',  section: 'daily', text: 'nootropics?',     color: 'M', substanceType: 'nootropic' },
 
-            // Daily social (d6-d9, retired: d8; d9 moved to morning)
-            { id: 'd6',  section: 'daily', text: 'connect with friends?', color: 'Y' },
-            { id: 'd7',  section: 'daily', text: 'connect with family?',  color: 'Y' },
+            // Daily social (d6-d9, retired: d7, d8; d9 moved to evening)
+            { id: 'd6',  section: 'daily', text: 'connect with friends / family?', color: 'Y' },
+            // d7 (connect with family?) retired — combined into d6
             // d8 (quality time with Maria) retired — replaced by m14 coffee with Maria
             
             // Daily intimacy (d10-d11)
@@ -976,10 +788,11 @@
             // Home (d17)
             { id: 'd17', section: 'daily', text: 'left it better?', color: 'C' },
             
-            // Hours (h1-h5)
-            { id: 'h1', section: 'hours', text: 'technologies hours', color: 'M' },
-            { id: 'h2', section: 'hours', text: 'studio hours', color: 'C' },
-            { id: 'h3', section: 'hours', text: 'creative hours', color: 'Y' },
+            // Hours (h1-h5) — renamed in place so history stays continuous:
+            // h3 creative → creating, h1 technologies → building, h2 studio → doing
+            { id: 'h3', section: 'hours', text: 'creating hours', color: 'Y' },
+            { id: 'h1', section: 'hours', text: 'building hours', color: 'M' },
+            { id: 'h2', section: 'hours', text: 'doing hours', color: 'C' },
             { id: 'h4', section: 'hours', text: 'health hours', color: 'W' },
             { id: 'h5', section: 'hours', text: 'sleep (last night)', color: 'M' },
             
@@ -1002,9 +815,9 @@
         const dataUrl = (path) => `https://api.github.com/repos/${DATA_OWNER}/${DATA_REPO}/contents/${path}`;
 
         const COLOR_MAP = {
-            'C': '#00FFFF',  // Cyan
-            'M': '#FF00FF',  // Magenta
-            'Y': '#FFFF00',  // Yellow
+            'C': '#00D4FF',  // Cyan    (rotated 10° from #00FFFF)
+            'M': '#FF00D4',  // Magenta (rotated 10° from #FF00FF)
+            'Y': '#D4FF00',  // Yellow  (rotated 10° from #FFFF00)
             'W': '#FFFFFF'   // White
         };
 
@@ -1458,55 +1271,33 @@
 
         function renderOptionsBody() {
             const body = document.getElementById('optionsBody');
-            // Color groups in the user's preferred display order.
-            const groups = [
-                { color: 'C', name: 'physical health' },
-                { color: 'M', name: 'mental health' },
-                { color: 'Y', name: 'social health' },
-                { color: 'W', name: 'general health' }
-            ];
-            const all = getMarkerQuestions();
-            const escape = (s) => s
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-            let html = '';
-            groups.forEach(group => {
-                const qs = all.filter(q => q.color === group.color);
-                if (qs.length === 0) return;
-                html += '<div class="options-section">';
-                html += `<div class="options-section-name">${group.name}</div>`;
-                html += '<div class="options-section-card">';
+            const groups = [['C', 'physical health'], ['M', 'mental health'], ['Y', 'social health'], ['W', 'general health']];
+            const on = Object.keys(markerSelections).filter(k => markerSelections[k]).length;
+            document.getElementById('optionsTitle').textContent = '';
+            let html = `<div class="panel-head"><h2 class="headline">Markers</h2>
+                <p class="prose">Draw a line through every day you answered yes. Alcohol and nicotine draw in red.</p></div>`;
+            groups.forEach(([code, name]) => {
+                const qs = getMarkerQuestions().filter(q => q.color === code);
+                if (!qs.length) return;
+                html += `<div class="options-section"><div class="options-section-name">${name}</div><div class="options-section-card">`;
                 qs.forEach(q => {
-                    const isHarmful = q.substanceType === 'harmful';
-                    const swatchHex = isHarmful ? '#FF0000' : (COLOR_MAP[q.color] || '#FFFFFF');
-                    const checked = !!markerSelections[q.id] ? 'checked' : '';
-                    html += '<label class="option-row">';
-                    html += `<span class="option-dot" style="background:${swatchHex};color:${swatchHex}"></span>`;
-                    html += `<span class="option-text">${escape(q.text)}</span>`;
-                    html += '<span class="toggle-switch">';
-                    html += `<input type="checkbox" data-q="${q.id}" ${checked}>`;
-                    html += '<span class="toggle-slider"></span>';
-                    html += '</span>';
-                    html += '</label>';
+                    const qc = q.substanceType === 'harmful' ? '#FF0000' : COLOR_MAP[q.color];
+                    html += `<label class="option-row">
+                        <span class="option-dot" style="background:${qc}"></span>
+                        <span class="option-text">${q.text}</span>
+                        <span class="toggle-switch">
+                            <input type="checkbox" data-q="${q.id}" ${markerSelections[q.id] ? 'checked' : ''}>
+                            <span class="toggle-slider"></span>
+                        </span></label>`;
                 });
-                html += '</div>';
-                html += '</div>';
+                html += '</div></div>';
             });
+            html += `<button class="frc-btn frc-btn--dashed frc-btn--wide" onclick="resetConnection()">disconnect this device</button>`;
             body.innerHTML = html;
-            body.querySelectorAll('input[type="checkbox"]').forEach(input => {
-                input.addEventListener('change', (e) => {
-                    const id = e.target.dataset.q;
-                    if (e.target.checked) {
-                        markerSelections[id] = true;
-                    } else {
-                        delete markerSelections[id];
-                    }
-                    saveMarkerSelections();
-                    updateChart();
-                });
-            });
+            body.querySelectorAll('input[type="checkbox"]').forEach(input => input.addEventListener('change', e => {
+                if (e.target.checked) markerSelections[e.target.dataset.q] = true; else delete markerSelections[e.target.dataset.q];
+                saveMarkerSelections(); updateChart(); renderOptionsBody();
+            }));
         }
 
         // ============================================
@@ -1590,6 +1381,7 @@
                 dateRange.style.display = 'flex';
                 updateChart();
             }
+            refreshHead();
         }
 
         // ============================================
@@ -1637,107 +1429,37 @@
         function showDataPopup(timestamp) {
             const entry = quizData.find(e => e.timestamp === timestamp);
             if (!entry) return;
-
-            const popup = document.getElementById('dataPopup');
-            const content = document.getElementById('popupContent');
-
-            const escape = (s) => String(s)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-
-            const date = new Date(timestamp);
-            const dateStr = date.toLocaleString(undefined, {
-                weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'
-            });
-            const timeStr = date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
-
-            // Color of the swatch dot in each row, with the same overrides used elsewhere:
-            // d3/d1/d2 (harmful) → red, h5 sleep → gray, otherwise the question's color.
-            const dotColor = (q) => {
-                if (q.substanceType === 'harmful') return '#FF0000';
-                if (q.id === 'h5') return '#888888';
-                return COLOR_MAP[q.color] || '#FFFFFF';
-            };
-
-            let html = '';
-            html += '<div class="popup-header">';
-            html += `<span class="popup-title">${escape(dateStr.toLowerCase())} · ${escape(timeStr.toLowerCase())}</span>`;
-            html += '<span class="popup-close" onclick="closeDataPopup()">×</span>';
-            html += '</div>';
-            html += '<div class="popup-body">';
-
-            // Yes/no + hours sections, in quiz order
-            const sectionOrder = ['morning', 'evening', 'daily', 'hours'];
-            sectionOrder.forEach(section => {
-                const qs = questions.filter(q => q.section === section);
-                if (qs.length === 0) return;
-                html += '<div class="popup-section">';
-                html += `<div class="popup-section-name">${escape(section)}</div>`;
-                html += '<div class="popup-section-card">';
+            const d = new Date(timestamp);
+            const dot = q => q.substanceType === 'harmful' ? '#FF0000' : q.id === 'h5' ? '#888888' : COLOR_MAP[q.color];
+            let html = `<div class="popup-header">
+                <span class="popup-title">${d.toLocaleDateString('en-US', { weekday: 'long' })} · ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</span>
+                <span class="popup-close" onclick="closeDataPopup()">×</span></div><div class="popup-body">
+                <div class="panel-head"><h2 class="headline">${d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}</h2></div>`;
+            const rating = parseFloat(entry.rating);
+            if (!isNaN(rating)) html += `<div class="popup-section"><div class="popup-section-name">rating</div>
+                <div class="popup-section-card"><div class="popup-rating-display">${rating > 0 ? '+' : ''}${rating}</div></div></div>`;
+            if (entry.text) html += `<div class="popup-section"><div class="popup-section-name">daily response</div>
+                <div class="popup-section-card"><div class="popup-response-text">${entry.text}</div></div></div>`;
+            ['morning', 'evening', 'daily', 'hours'].forEach(sec => {
+                const qs = questions.filter(q => q.section === sec);
+                html += `<div class="popup-section"><div class="popup-section-name">${sec}</div><div class="popup-section-card">`;
                 qs.forEach(q => {
-                    const raw = entry[q.id];
-                    let valueDisplay = '—';
-                    let valueClass = 'missing';
-                    if (raw !== undefined && raw !== null && raw !== '') {
-                        if (q.type === 'yesno') {
-                            valueDisplay = raw;
-                            valueClass = raw === 'yes' ? 'yes' : 'no';
-                        } else if (q.type === 'hours') {
-                            const n = parseFloat(raw);
-                            if (!isNaN(n)) {
-                                valueDisplay = n + 'h';
-                                valueClass = n > 0 ? 'yes' : 'no';
-                            }
-                        }
+                    const v = entry[q.id];
+                    let txt = '—', cls = 'missing';
+                    if (v !== undefined && v !== '') {
+                        if (q.type === 'hours') { txt = v + 'h'; cls = +v > 0 ? 'yes' : 'no'; }
+                        else { txt = v; cls = v === 'yes' ? 'yes' : 'no'; }
                     }
-                    html += '<div class="popup-row">';
-                    html += `<span class="popup-dot" style="background:${dotColor(q)}"></span>`;
-                    html += `<span class="popup-text">${escape(q.text)}</span>`;
-                    html += `<span class="popup-value ${valueClass}">${escape(valueDisplay)}</span>`;
-                    html += '</div>';
+                    html += `<div class="popup-row"><span class="popup-dot" style="background:${dot(q)}"></span>
+                        <span class="popup-text">${q.text}</span><span class="popup-value ${cls}">${txt}</span></div>`;
                 });
                 html += '</div></div>';
             });
-
-            // Rating, as a big centered number
-            const ratingRaw = entry.rating;
-            if (ratingRaw !== undefined && ratingRaw !== null && ratingRaw !== '') {
-                const n = parseFloat(ratingRaw);
-                if (!isNaN(n)) {
-                    const sign = n > 0 ? '+' : '';
-                    const polarity = n > 0 ? 'pos' : n < 0 ? 'neg' : 'zero';
-                    html += '<div class="popup-section">';
-                    html += '<div class="popup-section-name">rating</div>';
-                    html += '<div class="popup-section-card">';
-                    html += `<div class="popup-rating-display ${polarity}">${sign}${n}</div>`;
-                    html += '</div></div>';
-                }
-            }
-
-            // Daily text response
-            if (entry.text) {
-                html += '<div class="popup-section">';
-                html += '<div class="popup-section-name">daily response</div>';
-                html += '<div class="popup-section-card">';
-                html += `<div class="popup-response-text">${escape(entry.text)}</div>`;
-                html += '</div></div>';
-            }
-
-            // Location (raw lat,lon string)
-            if (entry.loc) {
-                html += '<div class="popup-section">';
-                html += '<div class="popup-section-name">location</div>';
-                html += '<div class="popup-section-card">';
-                html += `<div class="popup-row"><span class="popup-text">${escape(entry.loc)}</span></div>`;
-                html += '</div></div>';
-            }
-
-            html += '</div>'; // close popup-body
-
-            content.innerHTML = html;
-            popup.classList.add('active');
+            if (entry.loc) html += `<div class="popup-section"><div class="popup-section-name">location</div>
+                <div class="popup-section-card"><div class="popup-row"><span class="popup-loc">${entry.loc}</span></div></div></div>`;
+            html += '</div>';
+            document.getElementById('popupContent').innerHTML = html;
+            document.getElementById('dataPopup').classList.add('active');
         }
 
         function closeDataPopup() {
@@ -1747,44 +1469,95 @@
         // ============================================
         // GLOBE RENDERING
         // ============================================
+        // Oldest → newest fades cyan → yellow → magenta, matching the app's gradient.
         function getGlobeColor(t) {
-            if (t < 0.5) {
-                const r = Math.round(0 + (255 - 0) * (t * 2));
-                const g = Math.round(255 - (255 - 0) * (t * 2));
-                const b = 255;
-                return `rgb(${r}, ${g}, ${b})`;
-            } else {
-                const t2 = (t - 0.5) * 2;
-                const r = 255;
-                const g = Math.round(0 + (255 - 0) * t2);
-                const b = Math.round(255 - (255 - 0) * t2);
-                return `rgb(${r}, ${g}, ${b})`;
-            }
+            const [c, y, m] = [COLOR_MAP.C, COLOR_MAP.Y, COLOR_MAP.M].map(hexToRgb);
+            const [a, b, u] = t < 0.5 ? [c, y, t * 2] : [y, m, (t - 0.5) * 2];
+            const mix = (k) => Math.round(a[k] + (b[k] - a[k]) * u);
+            return `rgb(${mix('r')}, ${mix('g')}, ${mix('b')})`;
+        }
+
+        // ---- places: entries within 5 miles of each other are one dot that grows with each stay
+        const SAME_PLACE_KM = 8.05;        // 5 miles
+        const PLACE_GROWTH = 0.02;         // +2% per extra entry logged at that place
+        // Dots and lines are sized in degrees, which swell as you zoom in. Scaling them by the
+        // camera altitude keeps them the same size on screen at every zoom level.
+        const DOT_PER_ALTITUDE = 0.3;      // dot radius (degrees) per unit of camera altitude
+        const LINE_PER_ALTITUDE = 0.12;    // line width (degrees) per unit of camera altitude
+        // Esri World Dark Gray: free, no key, detail down to street level
+        const MAP_TILES = (x, y, z) => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/${z}/${y}/${x}`;
+
+        function distanceKm(a, b) {
+            const rad = Math.PI / 180, dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
+            const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
+            return 2 * 6371 * Math.asin(Math.sqrt(h));
+        }
+
+        // Walks entries oldest -> newest. Each entry joins the nearest existing place within 5 miles
+        // (a place stays where it was first logged, so it never drifts), otherwise starts a new place.
+        // Returns the places and, for every entry, which place it belongs to.
+        function groupStays(entries) {
+            const places = [], visits = [];
+            entries.forEach((e, i) => {
+                let best = -1, bestKm = Infinity;
+                places.forEach((p, k) => {
+                    const km = distanceKm(p, e);
+                    if (km <= SAME_PLACE_KM && km < bestKm) { best = k; bestKm = km; }
+                });
+                if (best < 0) {
+                    places.push({ lat: e.lat, lng: e.lng, count: 0, first: e.timestamp, last: e.timestamp, lastIndex: i });
+                    best = places.length - 1;
+                }
+                const p = places[best];
+                p.count++; p.last = e.timestamp; p.lastIndex = i;
+                visits.push(best);
+            });
+            return { places, visits };
         }
 
         function updateGlobe() {
             const container = document.getElementById('globeViz');
-            
+
             const entriesWithLoc = quizData
                 .filter(entry => entry.loc && entry.loc.includes(','))
-                .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+                .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp))
+                .map(entry => {
+                    const [lat, lng] = entry.loc.split(',').map(Number);
+                    return { lat, lng, timestamp: entry.timestamp };
+                })
+                .filter(e => isFinite(e.lat) && isFinite(e.lng));
 
-            const points = entriesWithLoc.map((entry, index) => {
-                const [lat, lng] = entry.loc.split(',').map(Number);
-                const t = entriesWithLoc.length > 1 ? index / (entriesWithLoc.length - 1) : 1;
-                const color = getGlobeColor(t);
-                
-                const rating = parseFloat(entry.rating) || 0;
-                const size = ((rating + 2) / 4) * 0.7 + 0.3;
-                
-                return {
-                    lat: lat,
-                    lng: lng,
-                    size: size,
-                    color: color,
-                    label: `${new Date(entry.timestamp).toLocaleDateString()}\nrating: ${rating > 0 ? '+' : ''}${rating}`
-                };
-            });
+            const n = entriesWithLoc.length;
+            const { places, visits } = groupStays(entriesWithLoc);
+            const fmt = (ts) => new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+            // Colors follow the ORDER OF PLACES (first visited = cyan, last new place = magenta),
+            // evenly spaced along the cyan -> yellow -> magenta gradient.
+            const N = places.length;
+            const placeT = (k) => N > 1 ? k / (N - 1) : 0;
+            const LINE_STOPS = 12;   // sample the gradient so a line passes through every color between its dots
+
+            // one dot per place: same base size, +2% per extra entry
+            const points = places.map((p, k) => ({
+                lat: p.lat,
+                lng: p.lng,
+                grow: 1 + PLACE_GROWTH * (p.count - 1),
+                color: getGlobeColor(placeT(k)),
+                label: `${p.count} ${p.count === 1 ? 'entry' : 'entries'}<br>${fmt(p.first)}${p.count > 1 ? ' – ' + fmt(p.last) : ''}`
+            }));
+
+            // a travel line each time the next entry is at a different place,
+            // running the full gradient from the start dot's color to the end dot's color
+            const arcs = [];
+            for (let i = 1; i < n; i++) {
+                const a = visits[i - 1], b = visits[i];
+                if (a === b) continue;
+                const t0 = placeT(a), t1 = placeT(b);
+                arcs.push({
+                    startLat: places[a].lat, startLng: places[a].lng, endLat: places[b].lat, endLng: places[b].lng,
+                    colors: Array.from({ length: LINE_STOPS }, (_, s) => getGlobeColor(t0 + (t1 - t0) * s / (LINE_STOPS - 1)))
+                });
+            }
 
             if (globe) {
                 globe._destructor && globe._destructor();
@@ -1792,34 +1565,54 @@
                 globe = null;
             }
 
-            globe = Globe()
-                .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-dark.jpg')
-                .bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png')
-                .backgroundColor('#0D0D0D')
+            const startAltitude = n > 0 ? 1.5 : 2.5;
+            globe = new Globe(container)
+                .globeTileEngineUrl(MAP_TILES)         // map tiles load sharper detail as you zoom in
+                .backgroundColor('rgba(0,0,0,0)')      // transparent so the grid shows through
                 .pointsData(points)
                 .pointLat('lat')
                 .pointLng('lng')
                 .pointColor('color')
-                .pointAltitude(0.01)
-                .pointRadius('size')
+                .pointAltitude(0.005)
                 .pointLabel('label')
+                .pointsTransitionDuration(0)           // resize instantly while zooming
+                .arcsData(arcs)
+                .arcStartLat('startLat')
+                .arcStartLng('startLng')
+                .arcEndLat('endLat')
+                .arcEndLng('endLng')
+                .arcColor('colors')                    // color stops = gradient along the line
+                .arcAltitudeAutoScale(0.35)
+                .arcsTransitionDuration(0)
                 .atmosphereColor('#333333')
                 .atmosphereAltitude(0.15)
-                (container);
+                .width(container.clientWidth)          // fit the panel, not the window
+                .height(container.clientHeight);
+            markAltitude = null;                       // new globe: always size its marks
+            sizeGlobeMarks(startAltitude);
+            globe.onZoom(({ altitude }) => sizeGlobeMarks(altitude));
 
-            if (entriesWithLoc.length > 0) {
-                const latest = entriesWithLoc[entriesWithLoc.length - 1];
-                const [latestLat, latestLng] = latest.loc.split(',').map(Number);
-                globe.pointOfView({ lat: latestLat, lng: latestLng, altitude: 1.5 }, 1000);
+            if (n > 0) {
+                const latest = entriesWithLoc[n - 1];
+                globe.pointOfView({ lat: latest.lat, lng: latest.lng, altitude: startAltitude }, 1000);
             } else {
-                globe.pointOfView({ lat: 20, lng: 0, altitude: 2.5 }, 1000);
+                globe.pointOfView({ lat: 20, lng: 0, altitude: startAltitude }, 1000);
             }
+        }
+
+        // keep dots and lines the same size on screen: rescale only when the zoom changes by 5%+
+        let markAltitude = null;
+        function sizeGlobeMarks(altitude) {
+            if (!globe || (markAltitude && Math.abs(altitude - markAltitude) / markAltitude < 0.05)) return;
+            markAltitude = altitude;
+            globe.pointRadius(d => d.grow * DOT_PER_ALTITUDE * altitude);
+            globe.arcStroke(LINE_PER_ALTITUDE * altitude);
         }
 
         // ============================================
         // CHART RENDERING (Custom Canvas)
         // ============================================
-        function updateChart() {
+        function drawChart() {
             if (chartMode === 'loc') return;
             
             const canvas = document.getElementById('myChart');
@@ -1855,7 +1648,7 @@
 
             if (filteredData.length === 0) {
                 ctx.fillStyle = '#666';
-                ctx.font = '14px Karla';
+                ctx.font = '11px "JetBrains Mono", monospace';
                 ctx.textAlign = 'center';
                 ctx.fillText('No data for this time range', width / 2, height / 2);
                 document.getElementById('dateStart').textContent = '';
@@ -1944,11 +1737,13 @@
                 drawPercentChart(ctx, chartData, padding, chartW, chartH);
             } else {
                 chartData = filteredData.map(entry => {
-                    const sleepHours = parseFloat(entry['h5']) || 0;
-                    const healthHours = parseFloat(entry['h4']) || 0;
-                    const studioHours = parseFloat(entry['h2']) || 0;
-                    const pinkHours = parseFloat(entry['h1']) || 0;
-                    const creativeHours = parseFloat(entry['h3']) || 0;
+                    // a question that wasn't asked yet (or was skipped) has no point, not 0
+                    const hrs = (id) => { const n = parseFloat(entry[id]); return isNaN(n) ? null : n; };
+                    const sleepHours = hrs('h5');
+                    const healthHours = hrs('h4');
+                    const studioHours = hrs('h2');
+                    const pinkHours = hrs('h1');
+                    const creativeHours = hrs('h3');
 
                     const rating = parseFloat(entry['rating']);
                     let ratingScaled = isNaN(rating) || entry['rating'] === '' ? null : ((rating + 2) / 4) * 24;
@@ -2013,15 +1808,15 @@
             const height = chartH + padding.top + padding.bottom;
 
             const colors = {
-                cyan: '#00FFFF',
-                magenta: '#FF00FF',
-                yellow: '#FFFF00',
+                cyan: COLOR_MAP.C,
+                magenta: COLOR_MAP.M,
+                yellow: COLOR_MAP.Y,
                 white: '#FFFFFF'
             };
 
             // Y-axis labels
             ctx.fillStyle = 'rgba(255,255,255,0.15)';
-            ctx.font = '10px Karla';
+            ctx.font = '9px "JetBrains Mono", monospace';
             ctx.textAlign = 'right';
             [100, 75, 50, 25, 0].forEach(v => {
                 const y = padding.top + chartH - (v / 100) * chartH;
@@ -2199,14 +1994,14 @@
             const colors = {
                 gray:    '#888888',  // sleep (h5)
                 white:   '#FFFFFF',  // health (h4)
-                cyan:    '#00FFFF',  // studio (h2)
-                magenta: '#FF00FF',  // technologies (h1)
-                yellow:  '#FFFF00'   // creative (h3)
+                cyan:    COLOR_MAP.C,  // doing (h2)
+                magenta: COLOR_MAP.M,  // building (h1)
+                yellow:  COLOR_MAP.Y   // creating (h3)
             };
 
             // Y-axis labels every 6 hours
             ctx.fillStyle = 'rgba(255,255,255,0.15)';
-            ctx.font = '10px Karla';
+            ctx.font = '9px "JetBrains Mono", monospace';
             ctx.textAlign = 'right';
             [24, 18, 12, 6, 0].forEach(v => {
                 const y = padding.top + chartH - (v / 24) * chartH;
@@ -2251,7 +2046,7 @@
                 { key: 'sleep',    color: colors.gray },
                 { key: 'health',   color: colors.white },
                 { key: 'studio',   color: colors.cyan },
-                { key: 'pink',     color: colors.magenta },  // h1 → technologies
+                { key: 'pink',     color: colors.magenta },  // h1 → building
                 { key: 'creative', color: colors.yellow }
             ];
 
@@ -2360,100 +2155,66 @@
         }
 
         function renderQuestion() {
-            const question = questions[currentQuestionIndex];
+            const q = questions[currentQuestionIndex];
             const card = document.getElementById('card');
-            const sectionLabel = document.getElementById('sectionLabel');
-            const cardContent = document.getElementById('cardContent');
-            const progressBar = document.getElementById('progressBar');
-
-            if (question.type !== 'text') {
-                stopRecording();
-            }
-
-            card.style.backgroundColor = '#0D0D0D';
-            card.style.borderColor = COLOR_MAP[question.color];
+            const color = COLOR_MAP[q.color];
+            if (q.type !== 'text') stopRecording();
+            card.style.backgroundColor = '';
+            card.style.borderColor = color;
             card.style.transform = 'none';
-
-            let icon = '';
-            if (question.section === 'morning') icon = SUN_ICON;
-            else if (question.section === 'evening') icon = MOON_ICON;
-
-            sectionLabel.innerHTML = icon + `<span>${SECTION_LABELS[question.section]}</span>`;
-            sectionLabel.style.color = COLOR_MAP[question.color];
-
-            const progress = (currentQuestionIndex / questions.length) * 100;
-            progressBar.style.width = `${progress}%`;
-
-            const colorHex = COLOR_MAP[question.color];
-
-            if (question.type === 'yesno') {
-                cardContent.innerHTML = `<div class="question-text" style="color: ${colorHex}">${question.text}</div>`;
-            } else if (question.type === 'text') {
-                cardContent.innerHTML = `
-                    <div class="text-input-container">
-                        <textarea 
-                            id="textInput" 
-                            class="text-input" 
-                            placeholder="tap to type or use microphone..."
-                        ></textarea>
-                        <div class="input-controls">
-                            <button id="micBtn" class="mic-btn" onclick="toggleRecording()">
-                                ${MIC_ICON}
-                                <span>record</span>
-                            </button>
-                            <button class="submit-btn" onclick="submitText()">
-                                submit
-                            </button>
-                        </div>
-                    </div>
-                `;
-            } else if (question.type === 'rating') {
-                const values = [2, 1, 0, -1, -2];
-                cardContent.innerHTML = `<div class="rating-container">
-                    ${values.map(val => `
-                        <div class="rating-circle" 
-                             data-value="${val}"
-                             style="border-color: ${colorHex}; color: ${colorHex};"
-                             onclick="selectRating(${val})">
-                            ${val > 0 ? '+' + val : val}
-                        </div>
-                    `).join('')}
-                </div>`;
-            } else if (question.type === 'hours') {
-                cardContent.innerHTML = `
-                    <div class="slider-container">
-                        <div class="question-text" style="color: ${colorHex}; font-size: 24px; margin-bottom: 20px;">${question.text}</div>
-                        <div class="slider-value" id="sliderValue" style="color: ${colorHex}">0</div>
+            const icon = q.section === 'morning' ? SUN_ICON : q.section === 'evening' ? MOON_ICON : '';
+            const label = document.getElementById('sectionLabel');
+            label.innerHTML = icon + `<span>${SECTION_LABELS[q.section]}</span>`;
+            label.style.color = color;
+            document.getElementById('progressBar').style.width = `${(currentQuestionIndex / questions.length) * 100}%`;
+            document.getElementById('quizCrumb').textContent = q.section.toUpperCase();
+            document.getElementById('quizCount').textContent = `${currentQuestionIndex + 1} / ${questions.length}`;
+            document.getElementById('quizRail').style.visibility = q.type === 'yesno' ? 'visible' : 'hidden';
+            const content = document.getElementById('cardContent');
+            if (q.type === 'yesno') {
+                content.innerHTML = `
+                    <div class="q-center">
+                        <div class="q-text" style="color:${color}">${q.text}</div>
+                    </div>`;
+            } else if (q.type === 'hours') {
+                content.innerHTML = `
+                    <div class="q-center">
+                        <div class="q-text q-text--small" style="color:${color}">${q.text}</div>
+                        <div class="q-value" style="color:${color}" id="sliderValue">0</div>
                         <div class="slider-wrapper">
-                            <input 
-                                type="range" 
-                                min="0" 
-                                max="12" 
-                                value="0" 
-                                class="hour-slider" 
-                                id="hourSlider"
-                                style="background: linear-gradient(to right, ${colorHex} 0%, #1A1A1A 0%);"
-                                oninput="updateSliderValue(this.value, '${colorHex}')"
-                            />
-                            <div class="slider-labels">
-                                <span>0</span>
-                                <span>6</span>
-                                <span>12</span>
-                            </div>
+                            <input type="range" min="0" max="12" value="0" class="hour-slider" id="hourSlider"
+                                   style="background: linear-gradient(to right, ${color} 0%, #2a2a2a 0%);"
+                                   oninput="updateSliderValue(this.value, '${color}')">
+                            <div class="slider-labels"><span>0</span><span>6</span><span>12</span></div>
                         </div>
-                        <button class="submit-btn" onclick="submitHours()" style="margin-top: 40px;">
-                            submit
-                        </button>
+                        <button class="frc-btn q-submit" onclick="submitHours()">submit</button>
+                    </div>`;
+            } else if (q.type === 'text') {
+                content.innerHTML = `
+                    <div class="q-center">
+                        <div class="q-text q-text--small" style="color:${color}">How was today?</div>
+                        <textarea id="textInput" class="frc-input q-textarea" placeholder="tap to type, or record"></textarea>
                     </div>
-                `;
+                    <div class="q-actions">
+                        <button id="micBtn" class="frc-btn" onclick="toggleRecording()">${MIC_ICON}<span>record</span></button>
+                        <button class="frc-btn frc-btn--primary" onclick="submitText()">next</button>
+                    </div>`;
+            } else if (q.type === 'rating') {
+                content.innerHTML = `
+                    <div class="q-center">
+                        <div class="q-text q-text--small" style="color:${color}">How was the day?</div>
+                        <div class="q-rating">
+                            ${[-2, -1, 0, 1, 2].map(v => `<button class="frc-btn" data-value="${v}" onclick="selectRating(${v})">${v > 0 ? '+' + v : v}</button>`).join('')}
+                        </div>
+                        <div class="q-hint">tap to save</div>
+                    </div>`;
             }
         }
 
         function updateSliderValue(value, color) {
             document.getElementById('sliderValue').textContent = value;
-            const slider = document.getElementById('hourSlider');
-            const percentage = (value / 12) * 100;
-            slider.style.background = `linear-gradient(to right, ${color} ${percentage}%, #1A1A1A ${percentage}%)`;
+            const pct = (value / 12) * 100;
+            document.getElementById('hourSlider').style.background = `linear-gradient(to right, ${color} ${pct}%, #2a2a2a ${pct}%)`;
         }
 
         function submitText() {
@@ -2481,26 +2242,9 @@
         }
 
         function selectRating(value) {
-            const question = questions[currentQuestionIndex];
-            const circles = document.querySelectorAll('.rating-circle');
-            
-            circles.forEach(circle => {
-                const circleValue = parseInt(circle.getAttribute('data-value'));
-                if (circleValue <= value) {
-                    circle.style.backgroundColor = COLOR_MAP[question.color];
-                }
-            });
-
-            responses[question.id] = value;
-
-            setTimeout(() => {
-                currentQuestionIndex++;
-                if (currentQuestionIndex < questions.length) {
-                    renderQuestion();
-                } else {
-                    completeQuiz();
-                }
-            }, 300);
+            document.querySelectorAll('.q-rating .frc-btn').forEach(b => b.classList.toggle('on', +b.dataset.value === value));
+            responses[questions[currentQuestionIndex].id] = value;
+            setTimeout(nextQuestion, 300);
         }
 
         async function completeQuiz() {
@@ -2531,6 +2275,7 @@
         // DRAG HANDLERS
         // ============================================
         function startDrag(e) {
+            if (e.target.closest('button, textarea, input')) return;  // taps on controls are not swipes
             const question = questions[currentQuestionIndex];
             if (question.type === 'rating' || question.type === 'text' || question.type === 'hours') return;
 
@@ -2698,6 +2443,37 @@
                 window.resizeTimer = setTimeout(updateChart, 100);
             });
         };
+
+        // ============================================
+        // FRC STYLE HELPERS (header, quiz answers)
+        // ============================================
+        const VIEW_NAMES = { percent: 'Progress', hours: 'Hours', loc: 'Places' };
+        function todayLabel() {
+            return new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '').toUpperCase();
+        }
+        function refreshHead() {
+            document.querySelectorAll('.js-today').forEach(el => el.textContent = todayLabel());
+            const name = VIEW_NAMES[chartMode] || 'Progress';
+            const c = document.getElementById('crumbView'); if (c) c.textContent = name.toUpperCase();
+            const on = Object.keys(markerSelections).filter(k => markerSelections[k]).length;
+            const b = document.getElementById('markerBadge');
+            if (b) { b.textContent = on; b.classList.toggle('on', on > 0); }
+        }
+        function updateChart() { drawChart(); refreshHead(); }
+
+
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) renderQuestion(); else completeQuiz();
+        }
+        function answerYesNo(ans) { responses[questions[currentQuestionIndex].id] = ans; nextQuestion(); }
+
+
+        // marker-line options: hairline sheet rows + color-filled checkboxes
+
+        // entry detail: date as the headline, hairline sheet rows
+        document.querySelectorAll('.js-today').forEach(el => el.textContent = todayLabel());
     </script>
 </body>
 </html>
